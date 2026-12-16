@@ -1,0 +1,115 @@
+
+.register-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #e1e7cd;
+  padding: 25px;
+  font-family: Arial, sans-serif;
+}
+
+.register-card {
+  width: 100%;
+  max-width: 460px;
+  background: #fffef4;
+  padding: 35px 40px;
+  border-radius: 25px;
+  box-shadow: 0 10px 35px rgba(0,0,0,0.1);
+}
+
+.register-logo {
+  text-align: center;
+  font-size: 30px;
+  color: #292a26;
+}
+
+.register-logo span {
+  color: #b9bb65;
+}
+
+.register-card h2 {
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.register-description {
+  text-align: center;
+  color: #777;
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+.register-card label {
+  display: block;
+  margin: 14px 0 7px;
+  font-weight: 600;
+}
+
+.register-card input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  outline: none;
+}
+
+.register-card input:focus {
+  border-color: #b9bb65;
+}
+
+.role-buttons {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.role-buttons button {
+  flex: 1;
+  padding: 12px;
+  border: 1px solid #b9bb65;
+  border-radius: 20px;
+  background: white;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.role-buttons button.active {
+  background: #b9bb65;
+  color: white;
+}
+
+.register-submit {
+  width: 100%;
+  padding: 14px;
+  margin-top: 24px;
+  background: #b9bb65;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.register-submit:hover {
+  background: #a5a752;
+}
+
+.register-login {
+  text-align: center;
+  margin-top: 22px;
+  color: #666;
+}
+
+.register-login a {
+  color: #929744;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+@media (max-width: 500px) {
+  .register-card {
+    padding: 28px 22px;
+  }
+}
+
