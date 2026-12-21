@@ -9,12 +9,51 @@ function Register() {
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [errors, setErrors] = useState({});
+  const [serverError, setServerError] = useState("");
+  const [successMessage, setSuccessMessage] = useState("");
   const [loading, setLoading] = useState(false);
 
   const navigate = useNavigate();
 
+  const validateForm = () => {
+    const newErrors = {};
+
+    if (name.trim().length < 3) {
+      newErrors.name = "Name must contain at least 3 characters.";
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      newErrors.email = "Enter a valid email address.";
+    }
+
+    if (!/^[6-9]\d{9}$/.test(phone.trim())) {
+      newErrors.phone = "Enter a valid 10-digit Indian mobile number.";
+    }
+
+    if (password.length < 6) {
+      newErrors.password = "Password must contain at least 6 characters.";
+    }
+
+    if (confirmPassword !== password) {
+      newErrors.confirmPassword = "Passwords do not match.";
+    }
+
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
+
   const handleRegister = async (e) => {
     e.preventDefault();
+
+    setServerError("");
+    setSuccessMessage("");
+
+    if (!validateForm()) {
+      return;
+    }
+
     setLoading(true);
 
     try {
@@ -26,9 +65,9 @@ function Register() {
             "Content-Type": "application/json"
           },
           body: JSON.stringify({
-            name,
-            email,
-            phone,
+            name: name.trim(),
+            email: email.trim(),
+            phone: phone.trim(),
             password,
             role
           })
@@ -38,14 +77,21 @@ function Register() {
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.message || "Registration failed");
+        throw new Error(data.message || "Registration failed.");
       }
 
-      alert(`${role} registration successful!`);
-      navigate("/");
+      setSuccessMessage(`${role} registration successful!`);
+
+      setTimeout(() => {
+        navigate("/");
+      }, 1500);
 
     } catch (error) {
-      alert(error.message || "Unable to connect to server");
+      setServerError(
+        error instanceof TypeError
+          ? "Unable to connect to the server. Please try again."
+          : error.message
+      );
     } finally {
       setLoading(false);
     }
@@ -83,33 +129,34 @@ function Register() {
           </button>
         </div>
 
-        <form onSubmit={handleRegister}>
+        <form onSubmit={handleRegister} noValidate>
+
           <label>Full Name</label>
           <input
             type="text"
             placeholder="Enter your full name"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            required
           />
+          {errors.name && <p className="form-error">{errors.name}</p>}
 
           <label>Email Address</label>
           <input
-            type="email"
+            type="text"
             placeholder="Enter your email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            required
           />
+          {errors.email && <p className="form-error">{errors.email}</p>}
 
           <label>Phone Number</label>
           <input
             type="tel"
-            placeholder="Enter your phone number"
+            placeholder="Enter your 10-digit phone number"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
-            required
           />
+          {errors.phone && <p className="form-error">{errors.phone}</p>}
 
           <label>Password</label>
           <input
@@ -117,9 +164,29 @@ function Register() {
             placeholder="Create a password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            minLength={6}
-            required
           />
+          {errors.password && (
+            <p className="form-error">{errors.password}</p>
+          )}
+
+          <label>Confirm Password</label>
+          <input
+            type="password"
+            placeholder="Re-enter your password"
+            value={confirmPassword}
+            onChange={(e) => setConfirmPassword(e.target.value)}
+          />
+          {errors.confirmPassword && (
+            <p className="form-error">{errors.confirmPassword}</p>
+          )}
+
+          {serverError && (
+            <p className="form-error">{serverError}</p>
+          )}
+
+          {successMessage && (
+            <p className="form-success">{successMessage}</p>
+          )}
 
           <button
             type="submit"
@@ -128,6 +195,7 @@ function Register() {
           >
             {loading ? "Registering..." : `Register as ${role}`}
           </button>
+
         </form>
 
         <p className="register-login">

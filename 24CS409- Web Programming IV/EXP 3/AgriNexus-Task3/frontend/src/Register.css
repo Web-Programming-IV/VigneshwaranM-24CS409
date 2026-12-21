@@ -113,3 +113,20 @@
   }
 }
 
+.form-error {
+  color: #dc2626;
+  font-size: 13px;
+  margin: 5px 0 10px;
+}
+
+.form-success {
+  color: #15803d;
+  font-size: 14px;
+  margin: 10px 0;
+  font-weight: 600;
+}
+
+.register-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
