@@ -1,4 +1,4 @@
-
+const authMiddleware = require("../middleware/authMiddleware");
 const express = require("express");
 const bcrypt = require("bcryptjs");
 const User = require("../models/User");
@@ -114,6 +114,29 @@ router.post("/login", async (req, res) => {
 
     res.status(500).json({
       message: "Login failed"
+    });
+  }
+});
+// PROTECTED PROFILE API
+router.get("/profile", authMiddleware, async (req, res) => {
+  try {
+    const user = await User.findById(req.user.userId)
+      .select("-password");
+
+    if (!user) {
+      return res.status(404).json({
+        message: "User not found"
+      });
+    }
+
+    res.status(200).json({
+      message: "Profile accessed successfully",
+      user
+    });
+
+  } catch (error) {
+    res.status(500).json({
+      message: "Unable to fetch profile"
     });
   }
 });
